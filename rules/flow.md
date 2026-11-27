@@ -80,6 +80,10 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Defined.** A range pattern matches only the values the range produces. A float between two integer bounds doesn't match, so `match 1.5 { 1..2 => 'in' }` doesn't match. `[flow.match.range-values]`
 
+**Changes in 0.118.0** ([#19643](https://github.com/nushell/nushell/pull/19643)): a range pattern matches any value between its ends, so `match 1.5 { 1..2 => 'in' }` matches, also for exclusive and stepped ranges.
+
+**Open question:** after this change, `match` and `in` disagree: `1.5 in 1..2` is still `false`.
+
 **Confirmed** ([#1](https://github.com/Fikoko/nu-conformance/issues/1)): intended: a range pattern matches a value the range produces. The lang guide's wording is to be fixed.
 
 **Defined.** A pattern in parentheses is evaluated while parsing and matches its value, so it can use constants and constant expressions. A `let` or `mut` variable in parentheses is a parse error, `nu::parser::error`. `[flow.match.constants]`

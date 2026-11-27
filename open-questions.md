@@ -463,6 +463,17 @@ match 1.0 { 1 => 'int one', _ => 'other' }    # => int one
 
 The lang guide says values are compared "by type as well as value". Integers and floats match each other by value, as with `==`. Should the guide mention this exception?
 
+### F6. `match` and `in` disagree about ranges
+
+Rules: [`flow.match.range-values`](rules/flow.md), [`operators.member.range`](rules/operators.md)
+
+```nu
+match 1.5 { 1..2 => 'in', _ => 'out' }   # => in   (from 0.118.0, #19643)
+1.5 in 1..2                              # => false
+```
+
+F4 settled that range membership means "a value the range produces", and both used that rule in 0.117.0. [#19643](https://github.com/nushell/nushell/pull/19643) changed range patterns to test the interval between the ends, also for stepped ranges such as `1..2..3`, but `in` still tests the values the range produces. Is the difference intended, or should `in` change too?
+
 ## Custom commands
 
 ### C1. A parameter after `...rest` takes the first argument

@@ -2,6 +2,7 @@
 # rule: flow.match.range-values
 # expect: output
 # ---
-# out
+# in
 # ---
+# status: pending
 match 1.5 { 1..2 => 'in', _ => 'out' }

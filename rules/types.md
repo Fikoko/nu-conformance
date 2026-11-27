@@ -154,6 +154,8 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Defined.** A datetime literal is an RFC 3339 date, `YYYY-MM-DD`, optionally followed by `T` (or `t`) and a time `hh:mm:ss`, optional fractional seconds, and an optional offset `Z` or `±hh:mm`. Without a time, the time is midnight. Without an offset, the value is in UTC. The value has type `datetime`. `[types.datetime.literal]`
 
+**Changes in 0.118.0** ([#19626](https://github.com/nushell/nushell/pull/19626)): a time without seconds, as in `2022-02-02T14:30`, and an offset without a colon, as in `+0500`, are read as dates too. Dates run from year -9999 to 9999, and `9999-12-31` at UTC is past the last instant, so that word is read as a string, as words past year 9999 already were.
+
 **Defined.** A word written like a date that isn't a valid date, such as `2022-02-30`, is a parse error, `nu::parser::error`. A word that only starts like a date, such as `2023-02-29.log`, is a string. A date with a leading `-` is a string, and eight digits without dashes are an integer. A space between the date and the time is a parse error, `nu::parser::parse_mismatch`. `[types.datetime.invalid]`
 
 *Changed in 0.117.0 by [#19271](https://github.com/nushell/nushell/pull/19271).*

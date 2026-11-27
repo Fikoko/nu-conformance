@@ -21,16 +21,16 @@ Nushell follows the same idea, with the [Language Reference Guide](https://www.n
 
 ## Status
 
-The core language chapters are drafted ([Phase 2](ROADMAP.md#phase-2-core-language) is complete), and chapters on aliases, parse errors, modules and scripts were added for comparing parsers ([Phase 3](ROADMAP.md#phase-3-connecting-with-nushell)): 397 rules and 1,455 tests, all passing on Linux, macOS and Windows. 17 of them are pending for 0.118.0.
+The core language chapters are drafted ([Phase 2](ROADMAP.md#phase-2-core-language) is complete), and chapters on aliases, parse errors, modules and scripts were added for comparing parsers ([Phase 3](ROADMAP.md#phase-3-connecting-with-nushell)): 397 rules and 1,462 tests, all passing on Linux, macOS and Windows. 24 of them are pending for 0.118.0.
 
 | Chapter | Rules | Tests |
 |---|---:|---:|
 | [Strings](rules/strings.md) | 44 | 127 |
-| [Types](rules/types.md) | 90 | 309 |
+| [Types](rules/types.md) | 90 | 313 |
 | [Operators](rules/operators.md) | 45 | 162 |
 | [Declarations](rules/declarations.md) | 18 | 64 |
 | [Variable Scope](rules/scope.md) | 13 | 49 |
-| [Flow Control](rules/flow.md) | 42 | 160 |
+| [Flow Control](rules/flow.md) | 42 | 163 |
 | [Custom Commands](rules/commands.md) | 44 | 146 |
 | [Pipelines](rules/pipelines.md) | 28 | 80 |
 | [Aliases](rules/aliases.md) | 14 | 69 |
