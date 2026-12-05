@@ -18,6 +18,8 @@ The tests use `nu` itself as the external command, run with `$nu.current-exe`, s
 
 **Defined.** `$in` collects a stream into a single value, so a stream of integers becomes a `list<int>`. `[pipelines.in.collect]`
 
+**Changes in 0.118.0** ([#19676](https://github.com/nushell/nushell/pull/19676)): when a block uses `$in` only once, at the start of a statement, the input streams into that statement instead of being collected, so `describe` shows a stream. The input goes to the first statement that uses `$in`. Using `$in` more than once, or as a value, as in `let x = $in`, `match $in` or `$in.0`, still collects it.
+
 ## Pipeline structure
 
 **Defined.** `let name` as a stage stores its input in a new variable and passes the input on to the next stage. `[pipelines.let]`

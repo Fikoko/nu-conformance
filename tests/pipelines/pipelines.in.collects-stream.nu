@@ -2,6 +2,7 @@
 # rule: pipelines.in.collect
 # expect: output
 # ---
-# list<int>
+# list<int> (stream)
 # ---
+# status: pending
 1..3 | each {||} | $in | describe
