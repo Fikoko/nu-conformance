@@ -465,6 +465,8 @@ The lang guide says values are compared "by type as well as value". Integers and
 
 ### F6. `match` and `in` disagree about ranges
 
+**Answered** by fdncred on the Nushell Discord (5 Dec 2026): probably intended, since comparing floats to integers isn't easy.
+
 Rules: [`flow.match.range-values`](rules/flow.md), [`operators.member.range`](rules/operators.md)
 
 ```nu

@@ -82,7 +82,7 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Changes in 0.118.0** ([#19643](https://github.com/nushell/nushell/pull/19643)): a range pattern matches any value between its ends, so `match 1.5 { 1..2 => 'in' }` matches, also for exclusive and stepped ranges.
 
-**Open question:** after this change, `match` and `in` disagree: `1.5 in 1..2` is still `false`.
+**Confirmed** (fdncred, on the Nushell Discord): `match` and `in` differ on purpose after this change. `1.5 in 1..2` is still `false`.
 
 **Confirmed** ([#1](https://github.com/Fikoko/nu-conformance/issues/1)): intended: a range pattern matches a value the range produces. The lang guide's wording is to be fixed.
 
