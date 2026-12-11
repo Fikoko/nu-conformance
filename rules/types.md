@@ -166,15 +166,23 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Defined.** A range is written `start..end`, with no spaces around `..`. The bounds may be number literals, variables or parenthesized expressions. The value has type `range`. `[types.range.literal]`
 
+**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): a range can be spread into a list, as in `[0 ...(1..3)]`, and appended with `++`, and commands that take a list, such as `reverse`, accept a range.
+
 **Defined.** A range includes its end value. `[types.range.inclusive]`
 
 **Defined.** A range written with `..<` stops before its end value. It also works with a second value and in descending ranges. `[types.range.exclusive]`
 
 **Defined.** A range written `start..second..end` steps by the distance between `start` and `second`. Without a second value, the step is `1`, or `-1` when the end is less than the start. Values past the end are not included. `[types.range.step]`
 
+**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): ranges only count up. A range whose end is below its start, such as `5..1` or `2.0..1.0`, produces nothing, and the parser warns about a literal one (`nu::parser::range_counts_up`). To count down, use `1..5 | reverse`. Outside slicing commands such as `slice`, a negative end is a plain number, so `1..-1` produces nothing.
+
 **Defined.** A range whose step is zero, or whose step moves away from the end, can't be used. It is a runtime error, `nu::shell::range_to_countable`. `[types.range.bad-step]`
 
+**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): a step that moves away from the end, including a downward step such as `5..4..1`, is a runtime error, `nu::shell::range_counts_up`.
+
 **Defined.** If any bound is a float, the range produces floats. `[types.range.float]`
+
+**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): a float range whose ends are equal, such as `2.0..2.0`, produces that one value. Before, it was a runtime error.
 
 **Defined.** A float range without a second value whose start and end are less than `1` apart steps by a power of ten based on the size of the difference, so `0.1..0.3` steps by `0.1` and `0.0..0.05` steps by `0.01`. `[types.range.float-small-step]`
 

@@ -467,6 +467,8 @@ The lang guide says values are compared "by type as well as value". Integers and
 
 **Answered** by fdncred on the Nushell Discord (5 Dec 2026): probably intended, since comparing floats to integers isn't easy.
 
+**Resolved in 0.118.0** by [#19734](https://github.com/nushell/nushell/pull/19734): `in` now treats a range as the interval between its ends too, so `match` and `in` agree again.
+
 Rules: [`flow.match.range-values`](rules/flow.md), [`operators.member.range`](rules/operators.md)
 
 ```nu
@@ -614,3 +616,4 @@ Places where `nu` is right and the documentation is wrong, incomplete or unclear
 - **Lang guide, Pipelines:** the "Best practices" heading has no content.
 - **Book, Aliases:** `help hi` prints ``Alias for `greet` ``, with backticks around the command name.
 - **Book, Aliases:** "Piping in Aliases" says an alias with a pipe won't work. It would help to say what happens instead: the pipe is passed as an argument (A1).
+- **Lang guide, Ranges:** from 0.118.0 ([#19734](https://github.com/nushell/nushell/pull/19734)), ranges only count up, so the descending examples such as `5..1` produce nothing. Use `1..5 | reverse` instead.

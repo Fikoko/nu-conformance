@@ -2,6 +2,7 @@
 # rule: types.range.exclusive
 # expect: output
 # ---
-# [5, 4, 3, 2]
+# []
 # ---
+# status: pending
 5..<1 | each {||} | to nuon

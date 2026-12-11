@@ -98,6 +98,8 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Defined.** With a range on the right, `in` is `true` if the value is one of the values the range produces, so `1.5 in 1..5` is `false`. A float range includes its end value: `2.0 in 1.0..2.0` is `true` and `2.0 in 1.0..<2.0` is `false`. `[operators.member.range]`
 
+**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): `in` treats a range as the interval between its ends, like range patterns in `match`, so `1.5 in 1..5` and `2.5 in 1..3` are `true`.
+
 *Changed in 0.117.0 by [#19271](https://github.com/nushell/nushell/pull/19271).*
 
 **Defined.** If the left value's type can't be an item of the right side, it is a parse error, `nu::parser::operator_incompatible_types`. This includes a non-string with a string or record on the right. Integers and floats are compared by value, so `1 in [1.0]` and `1.0 in [1]` are `true`. A right side that holds no items, such as `null` or an integer, is a parse error, `nu::parser::operator_unsupported_type`. `[operators.member.types]`
