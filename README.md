@@ -21,12 +21,12 @@ Nushell follows the same idea, with the [Language Reference Guide](https://www.n
 
 ## Status
 
-The core language chapters are drafted ([Phase 2](ROADMAP.md#phase-2-core-language) is complete), and chapters on aliases, parse errors, modules and scripts were added for comparing parsers ([Phase 3](ROADMAP.md#phase-3-connecting-with-nushell)): 397 rules and 1,477 tests, all passing on Linux, macOS and Windows. 39 of them are pending for 0.118.0.
+The core language chapters are drafted ([Phase 2](ROADMAP.md#phase-2-core-language) is complete), and chapters on aliases, parse errors, modules and scripts were added for comparing parsers ([Phase 3](ROADMAP.md#phase-3-connecting-with-nushell)): 397 rules and 1,479 tests, all passing on Linux, macOS and Windows. 41 of them are pending for 0.118.0.
 
 | Chapter | Rules | Tests |
 |---|---:|---:|
 | [Strings](rules/strings.md) | 44 | 127 |
-| [Types](rules/types.md) | 90 | 322 |
+| [Types](rules/types.md) | 90 | 324 |
 | [Operators](rules/operators.md) | 45 | 163 |
 | [Declarations](rules/declarations.md) | 18 | 64 |
 | [Variable Scope](rules/scope.md) | 13 | 49 |

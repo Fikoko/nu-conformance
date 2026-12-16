@@ -124,6 +124,8 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Defined.** Converted to a string, a duration is broken down into its units from largest to smallest, leaving out units that are zero, for example `3day 3hr 21min 36sec`. A negative duration has a single `-` at the start. A zero duration is `0sec`. `[types.duration.display]`
 
+**Changes in 0.118.0** ([#19834](https://github.com/nushell/nushell/pull/19834)): `into string` puts the sign on every unit of a negative duration, as in `-4wk -6day -15hr -36min`, so the string converts back with `into duration`. String interpolation, tables, `to text`, CSV and Markdown keep the single leading `-`.
+
 **Defined.** A duration can be multiplied or divided by a number, giving a duration. A duration divided by a duration gives a `float` with `/` and an `int` with `//`, and `mod` gives a duration. Durations can be compared. Adding a plain number to a duration is a parse error, `nu::parser::operator_incompatible_types`. `[types.duration.arithmetic]`
 
 ## Filesizes

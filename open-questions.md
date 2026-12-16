@@ -617,3 +617,4 @@ Places where `nu` is right and the documentation is wrong, incomplete or unclear
 - **Book, Aliases:** `help hi` prints ``Alias for `greet` ``, with backticks around the command name.
 - **Book, Aliases:** "Piping in Aliases" says an alias with a pipe won't work. It would help to say what happens instead: the pipe is passed as an argument (A1).
 - **Lang guide, Ranges:** from 0.118.0 ([#19734](https://github.com/nushell/nushell/pull/19734)), ranges only count up, so the descending examples such as `5..1` produce nothing. Use `1..5 | reverse` instead.
+- **Lang guide, Durations:** from 0.118.0 ([#19834](https://github.com/nushell/nushell/pull/19834)), `-34.65day | into string` gives `-4wk -6day -15hr -36min`, with a sign on every unit. The guide shows `-4wk 6day 15hr 36min`, which is still what string interpolation and tables show.
