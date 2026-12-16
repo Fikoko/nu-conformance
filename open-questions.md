@@ -6,7 +6,7 @@ If the maintainers decide to change one, the affected tests get the new expected
 
 Questions marked **Resolved** have been decided by the maintainers. Once the release with the change is the pinned version, their tests check the new behavior. All of them so far are fixed in 0.117.0. The question text below the marker still describes the old behavior.
 
-Questions marked **Answered** describe intended behavior, as confirmed by the maintainers in [#1](https://github.com/Fikoko/nu-conformance/issues/1). Their tests stay as they are. Answers that call for documentation changes are collected under [Documentation fixes](#documentation-fixes).
+Questions marked **Answered** describe intended behavior, as confirmed by the maintainers in [#1](https://github.com/Fikoko/nu-conformance/issues/1) and again in [#2](https://github.com/Fikoko/nu-conformance/issues/2). Their tests stay as they are. Answers that call for documentation changes are collected under [Documentation fixes](#documentation-fixes).
 
 The questions from S1 to C3 have all been resolved or answered, and so have A1, P1, H1 and R1, in [#19415](https://github.com/nushell/nushell/pull/19415). U1 is fixed in [#19598](https://github.com/nushell/nushell/pull/19598), for 0.118.0. New questions are added below them as they come up.
 
@@ -606,7 +606,7 @@ The Book says the script "runs in its own scope", and its variables and environm
 Places where `nu` is right and the documentation is wrong, incomplete or unclear. Each could be a small pull request to [nushell.github.io](https://github.com/nushell/nushell.github.io).
 
 - **Lang guide, Variables:** `where` is listed among the commands whose closures can't capture `mut` variables, but reading one is allowed (D3).
-- **Lang guide, `match`:** a range pattern matches a value the range produces, not any number inside the range (F4). Values are compared with `==`, so `1` and `1.0` match (F5).
+- **Lang guide, `match`:** from 0.118.0 ([#19643](https://github.com/nushell/nushell/pull/19643), [#19734](https://github.com/nushell/nushell/pull/19734)), a range pattern matches any value between its ends, as `in` does (F4, F6). Values are compared with `==`, so `1` and `1.0` match (F5).
 - **Lang guide and Book, `for`:** say that a record, and any value that isn't a list, range or table, is iterated as a single item (F1).
 - **Book:** the example `[Infinity -Infinity]` gives strings from 0.117.0 on. Use `inf` and `-inf`.
 - **Book:** the list of string escapes is missing `\ ` (an escaped space).
@@ -614,7 +614,5 @@ Places where `nu` is right and the documentation is wrong, incomplete or unclear
 - **Book:** the octal example `0o[1234567]` is not a valid binary literal.
 - **Lang guide, Strings:** the backtick string section is still in note form.
 - **Lang guide, Pipelines:** the "Best practices" heading has no content.
-- **Book, Aliases:** `help hi` prints ``Alias for `greet` ``, with backticks around the command name.
-- **Book, Aliases:** "Piping in Aliases" says an alias with a pipe won't work. It would help to say what happens instead: the pipe is passed as an argument (A1).
 - **Lang guide, Ranges:** from 0.118.0 ([#19734](https://github.com/nushell/nushell/pull/19734)), ranges only count up, so the descending examples such as `5..1` produce nothing. Use `1..5 | reverse` instead.
 - **Lang guide, Durations:** from 0.118.0 ([#19834](https://github.com/nushell/nushell/pull/19834)), `-34.65day | into string` gives `-4wk -6day -15hr -36min`, with a sign on every unit. The guide shows `-4wk 6day 15hr 36min`, which is still what string interpolation and tables show.
