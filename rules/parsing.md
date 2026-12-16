@@ -60,6 +60,8 @@ These forms are accepted even though some look like mistakes. The tests make sur
 
 **Defined.** `let x` without `=` declares `x` with the value `null`. `let $x = 1` declares `x`. `[parsing.lenient.let]`
 
+**Defined.** A command's signature can be written in parentheses instead of brackets, as in `def f (x: int, --y) { ... }`. A parameter name can start with `$`, as in `def g [$x: int, ...$r]` or `{|$x| ... }`. The `$` isn't part of the name. `[parsing.lenient.signature]`
+
 **Defined.** A trailing `.` after a cell path is ignored: `[1 2] | get 0.` is `1`. `$.a` is a cell path. `[parsing.lenient.cell-path]`
 
 **Defined.** A `|` inside a binary literal such as `0b[1|2]` splits the pipeline, so the parts are run as commands, which fails with `nu::shell::external_command`. Without `|`, an invalid digit is a parse error, `nu::parser::invalid_binary_string`. `[parsing.lenient.binary-pipe]`
