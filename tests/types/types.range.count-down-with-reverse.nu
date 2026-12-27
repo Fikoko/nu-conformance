@@ -4,5 +4,4 @@
 # ---
 # [5, 4, 3, 2, 1]
 # ---
-# status: pending
 1..5 | reverse | to nuon

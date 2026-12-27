@@ -2,7 +2,7 @@
 
 Draft rules for the [Declarations](https://www.nushell.sh/lang-guide/chapters/declarations.html) chapter of the lang guide, and the Book's [Variables](https://www.nushell.sh/book/variables.html) page it points to.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
 Assignment operators are covered in the [Operators](operators.md#assignment) chapter, and where declarations are visible in [Variable Scope](scope.md).
 
@@ -12,7 +12,9 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 ## `let`
 
-**Defined.** `let name = value` binds a name to a value. The right side of `=` is a whole pipeline, and its result is the value. There must be whitespace around `=`, and the right side must be a single pipeline, otherwise it is a parse error, `nu::parser::parse_mismatch`. `[declarations.let.binding]`
+**Defined.** `let name = value` binds a name to a value. The right side of `=` is a whole pipeline, and its result is the value. There must be whitespace around `=`: in `let x=1` and `let x= 1` the `=` is read as part of the name, which is a parse error, `nu::parser::invalid_variable_name`, and `let x =1` is a parse error, `nu::parser::expected_keyword`. The right side must be a single pipeline, otherwise it is a parse error, `nu::parser::parse_mismatch`. `[declarations.let.binding]`
+
+*Changed in 0.118.0 by [#19916](https://github.com/nushell/nushell/pull/19916).*
 
 **Defined.** `let name: type = value` checks the value against the type annotation while parsing. A mismatch is a parse error, `nu::parser::type_mismatch`. The annotation sets the variable's declared type, but the value keeps its own type, so after `let x: any = 1`, `$x | describe` is `int`. `[declarations.let.annotation]`
 
@@ -26,7 +28,9 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 ## Variable names
 
-**Defined.** A variable name can't contain any of `.` `[` `(` `{` `+` `-` `*` `^` `/` `=` `!` `<` `>` `&` `|`, which is a parse error, `nu::parser::parse_mismatch`. Other characters are allowed, including `_`, non-ASCII letters and a leading digit. `[declarations.names.characters]`
+**Defined.** A variable name can't contain any of `.` `+` `-` `*` `^` `/` `=` `!` `<` `>` `&`, which is a parse error, `nu::parser::invalid_variable_name`. `[`, `(` and `{` open a bracket, so a name containing one is a parse error, `nu::parser::unclosed_delimiter`, and a `|` ends the statement, which is a parse error, `nu::parser::assignment_requires_variable`. Other characters are allowed, including `_`, non-ASCII letters and a leading digit. `[declarations.names.characters]`
+
+*Changed in 0.118.0 by [#19916](https://github.com/nushell/nushell/pull/19916).*
 
 **Defined.** A name in a declaration may start with `$`, which is ignored: `let $var = 42` declares `var`. `[declarations.names.dollar]`
 

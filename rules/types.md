@@ -2,7 +2,7 @@
 
 Draft rules for the [Types](https://www.nushell.sh/lang-guide/chapters/types/00_types_overview.html) chapter of the lang guide. It covers integers, floats, booleans, `nothing` (null), durations, filesizes, datetimes, ranges, binary values, lists, records and tables. Where the lang guide links to the Book's [Types of Data](https://www.nushell.sh/book/types_of_data.html), the Book's examples are tested too.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
 Some examples on these pages use operators (`/`, `//`, `mod`, `==`). They are tested here because the type pages document them. The full rules for operators belong to the Operators chapter.
 
@@ -122,9 +122,9 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 *Changed in 0.117.0 by [#19271](https://github.com/nushell/nushell/pull/19271).*
 
-**Defined.** Converted to a string, a duration is broken down into its units from largest to smallest, leaving out units that are zero, for example `3day 3hr 21min 36sec`. A negative duration has a single `-` at the start. A zero duration is `0sec`. `[types.duration.display]`
+**Defined.** Converted to a string, a duration is broken down into its units from largest to smallest, leaving out units that are zero, for example `3day 3hr 21min 36sec`. A zero duration is `0sec`. For a negative duration, `into string` puts the sign on every unit, as in `-4wk -6day -15hr -36min`, so the string converts back with `into duration`. String interpolation, tables, `to text`, CSV and Markdown show a single `-` at the start instead. `[types.duration.display]`
 
-**Changes in 0.118.0** ([#19834](https://github.com/nushell/nushell/pull/19834)): `into string` puts the sign on every unit of a negative duration, as in `-4wk -6day -15hr -36min`, so the string converts back with `into duration`. String interpolation, tables, `to text`, CSV and Markdown keep the single leading `-`.
+*Changed in 0.118.0 by [#19834](https://github.com/nushell/nushell/pull/19834).*
 
 **Defined.** A duration can be multiplied or divided by a number, giving a duration. A duration divided by a duration gives a `float` with `/` and an `int` with `//`, and `mod` gives a duration. Durations can be compared. Adding a plain number to a duration is a parse error, `nu::parser::operator_incompatible_types`. `[types.duration.arithmetic]`
 
@@ -154,9 +154,9 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 ## Datetimes
 
-**Defined.** A datetime literal is an RFC 3339 date, `YYYY-MM-DD`, optionally followed by `T` (or `t`) and a time `hh:mm:ss`, optional fractional seconds, and an optional offset `Z` or `±hh:mm`. Without a time, the time is midnight. Without an offset, the value is in UTC. The value has type `datetime`. `[types.datetime.literal]`
+**Defined.** A datetime literal is an RFC 3339 date, `YYYY-MM-DD`, optionally followed by `T` (or `t`) and a time `hh:mm` or `hh:mm:ss`, optional fractional seconds, and an optional offset `Z`, `±hh:mm` or `±hhmm`. Without a time, the time is midnight. Without an offset, the value is in UTC. The value has type `datetime`. Dates run from year -9999 to 9999. `9999-12-31` at UTC is past the last instant, so that word is a string, like words past year 9999. `[types.datetime.literal]`
 
-**Changes in 0.118.0** ([#19626](https://github.com/nushell/nushell/pull/19626)): a time without seconds, as in `2022-02-02T14:30`, and an offset without a colon, as in `+0500`, are read as dates too. Dates run from year -9999 to 9999, and `9999-12-31` at UTC is past the last instant, so that word is read as a string, as words past year 9999 already were.
+*Changed in 0.118.0 by [#19626](https://github.com/nushell/nushell/pull/19626).*
 
 **Defined.** A word written like a date that isn't a valid date, such as `2022-02-30`, is a parse error, `nu::parser::error`. A word that only starts like a date, such as `2023-02-29.log`, is a string. A date with a leading `-` is a string, and eight digits without dashes are an integer. A space between the date and the time is a parse error, `nu::parser::parse_mismatch`. `[types.datetime.invalid]`
 
@@ -166,25 +166,27 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 ## Ranges
 
-**Defined.** A range is written `start..end`, with no spaces around `..`. The bounds may be number literals, variables or parenthesized expressions. The value has type `range`. `[types.range.literal]`
+**Defined.** A range is written `start..end`, with no spaces around `..`. The bounds may be number literals, variables or parenthesized expressions. The value has type `range`. A range can be spread into a list, as in `[0 ...(1..3)]`, and appended with `++`, and commands that take a list, such as `reverse`, accept a range. `[types.range.literal]`
 
-**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): a range can be spread into a list, as in `[0 ...(1..3)]`, and appended with `++`, and commands that take a list, such as `reverse`, accept a range.
+*Changed in 0.118.0 by [#19734](https://github.com/nushell/nushell/pull/19734).*
 
 **Defined.** A range includes its end value. `[types.range.inclusive]`
 
-**Defined.** A range written with `..<` stops before its end value. It also works with a second value and in descending ranges. `[types.range.exclusive]`
+**Defined.** A range written with `..<` stops before its end value. It also works with a second value. `[types.range.exclusive]`
 
-**Defined.** A range written `start..second..end` steps by the distance between `start` and `second`. Without a second value, the step is `1`, or `-1` when the end is less than the start. Values past the end are not included. `[types.range.step]`
+*Changed in 0.118.0 by [#19734](https://github.com/nushell/nushell/pull/19734).*
 
-**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): ranges only count up. A range whose end is below its start, such as `5..1` or `2.0..1.0`, produces nothing, and the parser warns about a literal one (`nu::parser::range_counts_up`). To count down, use `1..5 | reverse`. Outside slicing commands such as `slice`, a negative end is a plain number, so `1..-1` produces nothing.
+**Defined.** A range written `start..second..end` steps by the distance between `start` and `second`. Without a second value, the step is `1`. Values past the end are not included. Ranges only count up: a range whose end is below its start, such as `5..1` or `2.0..1.0`, produces nothing, and the parser warns about a literal one, `nu::parser::range_counts_up`. To count down, use `1..5 | reverse`. Outside slicing commands such as `slice`, a negative end is a plain number, so `1..-1` produces nothing. `[types.range.step]`
 
-**Defined.** A range whose step is zero, or whose step moves away from the end, can't be used. It is a runtime error, `nu::shell::range_to_countable`. `[types.range.bad-step]`
+*Changed in 0.118.0 by [#19734](https://github.com/nushell/nushell/pull/19734).*
 
-**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): a step that moves away from the end, including a downward step such as `5..4..1`, is a runtime error, `nu::shell::range_counts_up`.
+**Defined.** A range whose step is zero can't be used. It is a runtime error, `nu::shell::range_to_countable`. A step that moves away from the end, including a downward step such as `5..4..1`, is a runtime error, `nu::shell::range_counts_up`. `[types.range.bad-step]`
 
-**Defined.** If any bound is a float, the range produces floats. `[types.range.float]`
+*Changed in 0.118.0 by [#19734](https://github.com/nushell/nushell/pull/19734).*
 
-**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): a float range whose ends are equal, such as `2.0..2.0`, produces that one value. Before, it was a runtime error.
+**Defined.** If any bound is a float, the range produces floats. A float range whose ends are equal, such as `2.0..2.0`, produces that one value. `[types.range.float]`
+
+*Changed in 0.118.0 by [#19734](https://github.com/nushell/nushell/pull/19734).*
 
 **Defined.** A float range without a second value whose start and end are less than `1` apart steps by a power of ten based on the size of the difference, so `0.1..0.3` steps by `0.1` and `0.0..0.05` steps by `0.01`. `[types.range.float-small-step]`
 

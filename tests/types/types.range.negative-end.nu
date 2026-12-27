@@ -4,5 +4,4 @@
 # ---
 # []
 # ---
-# status: pending
 1..-1 | each {||} | to nuon

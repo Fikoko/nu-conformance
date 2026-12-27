@@ -2,7 +2,7 @@
 
 Draft rules for the [Variable Scope](https://www.nushell.sh/lang-guide/chapters/variable_scope.html) chapter of the lang guide.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
 How variables are declared is covered in [Declarations](declarations.md).
 

@@ -2,7 +2,7 @@
 
 Draft rules for aliases. The lang guide has no chapter on aliases yet, so these follow the Book's [Aliases](https://www.nushell.sh/book/aliases.html) page.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
 Where an alias is visible is covered in [Variable Scope](scope.md#custom-commands). Paragraphs marked **Open question** describe current behavior that may not be intended, and the questions are listed in [`open-questions.md`](../open-questions.md).
 

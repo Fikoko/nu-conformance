@@ -2,11 +2,11 @@
 
 Draft rules for strings, following the [Strings and Text Formatting](https://www.nushell.sh/lang-guide/chapters/strings_and_text.html) chapter of the lang guide and the [String](https://www.nushell.sh/lang-guide/chapters/types/basic_types/string.html) type page. Where the lang guide defers to the Book's [Working with Strings](https://www.nushell.sh/book/working_with_strings.html), the Book's examples are tested too.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
 Commands that work on strings (`str ...`, `split ...` and so on) are out of scope ([D1](../design-decisions.md#d1-scope-language-first-commands-later)). Operators on strings belong to the Operators chapter.
 
-Paragraphs marked **Open question** describe current behavior that may not be intended, **Confirmed** paragraphs record behavior the maintainers have confirmed as intended, and *Changed in* lines say which release changed a rule, and which pull request decided it. The rules record what `nu` does today, and the questions are listed in [`open-questions.md`](../open-questions.md).
+Paragraphs marked **Open question** describe current behavior that may not be intended, **Confirmed** paragraphs record behavior the maintainers have confirmed as intended, *Changed in* lines say which release changed a rule, and which pull request decided it, and **Changes in** notes describe decided changes that aren't released yet. The rules record what `nu` does today, and the questions are listed in [`open-questions.md`](../open-questions.md).
 
 **Defined.** A string is a sequence of Unicode characters. Nushell has six forms of string literal: single-quoted, double-quoted, raw, backtick-quoted, bare words and interpolated strings. They differ in how they are delimited, whether they process escape sequences, and whether they evaluate expressions. `[strings.intro]`
 
@@ -98,7 +98,9 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Defined.** In `$"..."`, `\(` produces a literal `(` and stops the following text from being evaluated. The matching `)` doesn't need to be escaped. `[strings.interp.escaped-paren]`
 
-**Defined.** In both `$"..."` and `$'...'`, a `)` with no matching `(` is an ordinary character. `[strings.interp.unmatched-close]`
+**Defined.** In both `$"..."` and `$'...'`, a `)` with no matching `(` is an ordinary character. In `$"..."`, `\)` is a `)` too. `[strings.interp.unmatched-close]`
+
+**Changes in 0.119.0** ([#19998](https://github.com/nushell/nushell/pull/19998)): in `$"..."`, a `)` with no matching `(` is a parse error, `nu::parser::error`, also after an expression, as in `$"(1 + 1))"`. Write it as `\)`. A `)` after an escaped `\(` still needs no backslash, and `$'...'` is unchanged.
 
 **Defined.** `$'...'` processes no escape sequences. A backslash is an ordinary character, even before `(`, so the parentheses after it are still evaluated. `[strings.interp.single-no-escapes]`
 

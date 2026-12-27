@@ -2,7 +2,7 @@
 
 Draft rules for the [Pipelines](https://www.nushell.sh/lang-guide/chapters/pipelines.html) chapter of the lang guide, and the Book's [Pipelines](https://www.nushell.sh/book/pipelines.html) page it points to. It covers `$in`, how statements and pipelines are separated, external commands in pipelines, and redirection.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
 The tests use `nu` itself as the external command, run with `$nu.current-exe`, so they behave the same on every platform. The lang guide's `demo.nu` (`print "foo"; print -e "barbar"`) is written as a `demo` command.
 
@@ -16,9 +16,9 @@ The tests use `nu` itself as the external command, run with `$nu.current-exe`, s
 
 **Defined.** Without input, `$in` is `null`. A `;` ends a pipeline, so `$in` right after it is `null`, not the previous statement's result. `[pipelines.in.no-input]`
 
-**Defined.** `$in` collects a stream into a single value, so a stream of integers becomes a `list<int>`. `[pipelines.in.collect]`
+**Defined.** When a block uses `$in` only once, at the start of a statement, the input streams into that statement instead of being collected, so `describe` shows a stream. The input goes to the first statement that uses `$in`. Using `$in` more than once, or as a value, as in `let x = $in`, `match $in` or `$in.0`, collects a stream into a single value, so a stream of integers becomes a `list<int>`. `[pipelines.in.collect]`
 
-**Changes in 0.118.0** ([#19676](https://github.com/nushell/nushell/pull/19676)): when a block uses `$in` only once, at the start of a statement, the input streams into that statement instead of being collected, so `describe` shows a stream. The input goes to the first statement that uses `$in`. Using `$in` more than once, or as a value, as in `let x = $in`, `match $in` or `$in.0`, still collects it.
+*Changed in 0.118.0 by [#19676](https://github.com/nushell/nushell/pull/19676).*
 
 ## Pipeline structure
 

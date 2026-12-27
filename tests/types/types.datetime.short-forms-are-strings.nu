@@ -4,5 +4,4 @@
 # ---
 # list<oneof<string, datetime>>
 # ---
-# status: pending
 [2022-2-2 2022-02-02T14:30 2022-02-02T14:30:00+0500] | describe

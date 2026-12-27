@@ -2,7 +2,7 @@
 
 Draft rules for the [Operators](https://www.nushell.sh/lang-guide/chapters/operators.html) chapter of the lang guide, and the Book's [Operators](https://www.nushell.sh/book/operators.html) page it points to. It covers arithmetic, comparison, bitwise, boolean, regex, membership and string operators, assignment, the spread operator, and precedence.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
 Some rules about operators on specific types are in the [Types](types.md) chapter, for example integer overflow, division by zero and arithmetic on durations.
 
@@ -96,11 +96,9 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Defined.** With a record on the right, `in` is `true` if the string on the left is one of its keys. `[operators.member.record]`
 
-**Defined.** With a range on the right, `in` is `true` if the value is one of the values the range produces, so `1.5 in 1..5` is `false`. A float range includes its end value: `2.0 in 1.0..2.0` is `true` and `2.0 in 1.0..<2.0` is `false`. `[operators.member.range]`
+**Defined.** With a range on the right, `in` is `true` if the value lies between the range's ends, so `1.5 in 1..5` and `2.5 in 1..3` are `true`. This is the same test a range pattern in `match` uses. A float range includes its end value: `2.0 in 1.0..2.0` is `true` and `2.0 in 1.0..<2.0` is `false`. A range with a step on the right, as in `2 in 1..3..5`, is a runtime error, `nu::shell::range_with_step`. `[operators.member.range]`
 
-**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): `in` treats a range as the interval between its ends, like range patterns in `match`, so `1.5 in 1..5` and `2.5 in 1..3` are `true`.
-
-*Changed in 0.117.0 by [#19271](https://github.com/nushell/nushell/pull/19271).*
+*Changed in 0.117.0 by [#19271](https://github.com/nushell/nushell/pull/19271), and in 0.118.0 by [#19734](https://github.com/nushell/nushell/pull/19734).*
 
 **Defined.** If the left value's type can't be an item of the right side, it is a parse error, `nu::parser::operator_incompatible_types`. This includes a non-string with a string or record on the right. Integers and floats are compared by value, so `1 in [1.0]` and `1.0 in [1]` are `true`. A right side that holds no items, such as `null` or an integer, is a parse error, `nu::parser::operator_unsupported_type`. `[operators.member.types]`
 

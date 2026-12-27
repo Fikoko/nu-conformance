@@ -2,7 +2,7 @@
 
 Draft rules for the [Flow control](https://www.nushell.sh/lang-guide/chapters/flow_control/00_flow_control_overview.html) chapter of the lang guide, and the Book's [Control Flow](https://www.nushell.sh/book/control_flow.html) page it points to. The lang guide has no page for `for`, so its rules come from the Book. It covers `if`/`else`, `for`, `while`, `loop`, `break`, `continue`, `match`, `try`/`catch`/`finally` and `return`.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
 How blocks and closures see variables is covered in [Variable Scope](scope.md).
 
@@ -16,7 +16,9 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Defined.** The value of `if` is the value of the last expression in the block that ran. An empty block, or an `if` without `else` whose condition is `false`, produces `null`. `if` can be used in a pipeline, take input and pass its value on. `[flow.if.value]`
 
-**Defined.** `else` is followed by an expression, not necessarily a block, so `if false { 1 } else 100` is `100`, and `else if` chains are checked in order. `else` must be on the same line as the closing `}` of the previous block. On its own line it is a command name. A condition followed by something other than a block is a parse error, `nu::parser::parse_mismatch`. `[flow.if.else]`
+**Defined.** `else` is followed by an expression, not necessarily a block, so `if false { 1 } else 100` is `100`, and `else if` chains are checked in order. `else` must be on the same line as the closing `}` of the previous block. A statement that starts with `else`, such as one on the line after an `if` block, is a parse error, `nu::parser::else_on_new_line`. A condition followed by something other than a block is a parse error, `nu::parser::parse_mismatch`. `[flow.if.else]`
+
+*Changed in 0.118.0 by [#19919](https://github.com/nushell/nushell/pull/19919).*
 
 **Defined.** The condition is an expression and doesn't need parentheses. It must evaluate to a `bool`. Any other value, including `null`, numbers, strings and lists, is a runtime error, `nu::shell::type_mismatch`, as in `while`. A condition in an `else if` that isn't reached is not evaluated. `[flow.if.condition]`
 
@@ -78,13 +80,11 @@ Paragraphs marked **Open question** describe current behavior that may not be in
 
 **Defined.** A literal pattern matches a value equal to it. A bare word is a string pattern. `null`, `true` and `false` match themselves. A range pattern matches a number in the range, including open and exclusive ranges. `p1 | p2` matches either pattern. Values of different types don't match, except integers and floats, which match by value. `[flow.match.literals]`
 
-**Defined.** A range pattern matches only the values the range produces. A float between two integer bounds doesn't match, so `match 1.5 { 1..2 => 'in' }` doesn't match. `[flow.match.range-values]`
+**Defined.** A range pattern matches any value between its ends, so `match 1.5 { 1..2 => 'in' }` matches. This also holds for exclusive and stepped ranges. `in` treats a range the same way ([Operators](operators.md#membership)), so `match` and `in` agree. `[flow.match.range-values]`
 
-**Changes in 0.118.0** ([#19643](https://github.com/nushell/nushell/pull/19643)): a range pattern matches any value between its ends, so `match 1.5 { 1..2 => 'in' }` matches, also for exclusive and stepped ranges.
+*Changed in 0.118.0 by [#19643](https://github.com/nushell/nushell/pull/19643) and [#19734](https://github.com/nushell/nushell/pull/19734).*
 
-**Changes in 0.118.0** ([#19734](https://github.com/nushell/nushell/pull/19734)): `in` also treats a range as an interval, so `match` and `in` agree again.
-
-**Confirmed** ([#1](https://github.com/Fikoko/nu-conformance/issues/1)): intended: a range pattern matches a value the range produces. The lang guide's wording is to be fixed.
+**Confirmed** ([#1](https://github.com/Fikoko/nu-conformance/issues/1)), then changed: in 0.117.0 a range pattern matched only the values the range produces (F4). [#19643](https://github.com/nushell/nushell/pull/19643) changed it to the interval between the ends, and [#19734](https://github.com/nushell/nushell/pull/19734) changed `in` the same way (F6). The lang guide's wording is to be fixed.
 
 **Defined.** A pattern in parentheses is evaluated while parsing and matches its value, so it can use constants and constant expressions. A `let` or `mut` variable in parentheses is a parse error, `nu::parser::error`. `[flow.match.constants]`
 

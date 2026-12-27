@@ -2,9 +2,9 @@
 
 Draft rules for how `nu` reads the text of a script and reports syntax errors. Neither the lang guide nor the Book has a chapter on this, so these rules come from testing. They cover what a parser has to agree on beyond the grammar: which bytes it accepts, which error it reports first, and which unusual forms it accepts.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
-Tests that need exact bytes, such as a NUL byte, invalid UTF-8 or Windows line endings, are in `tests/parsing/raw/`, which Git keeps byte for byte. Paragraphs marked **Open question** describe current behavior that may not be intended, and the questions are listed in [`open-questions.md`](../open-questions.md).
+Tests that need exact bytes, such as a NUL byte, invalid UTF-8 or Windows line endings, are in `tests/parsing/raw/`, which Git keeps byte for byte. Paragraphs marked **Open question** describe current behavior that may not be intended, *Changed in* lines say which release changed a rule, and which pull request decided it, and **Changes in** notes describe decided changes that aren't released yet. The questions are listed in [`open-questions.md`](../open-questions.md).
 
 **Defined.** A script is parsed completely before any of it runs. If parsing finds an error, nothing runs. `[parsing.intro]`
 
@@ -32,11 +32,15 @@ Tests that need exact bytes, such as a NUL byte, invalid UTF-8 or Windows line e
 
 **Defined.** A binary operator with nothing after it is a parse error, `nu::parser::incomplete_math_expression`, also inside a subexpression or string interpolation. `[parsing.errors.math]`
 
-**Defined.** A keyword missing a required part is a parse error. A missing first argument, as in `let`, `def f`, `use` or `if true`, is `nu::parser::missing_positional`. A missing part after a keyword word, as in `let x =`, `else` or `for x in`, is `nu::parser::keyword_missing_arg`. `for` without `in` is `nu::parser::expected_keyword`. `[parsing.errors.keywords]`
+**Defined.** A keyword missing a required part is a parse error. A missing first argument, as in `let`, `def f`, `use`, `alias` or `if true`, is `nu::parser::missing_positional`. A missing part after a keyword word, as in `let x =`, `else` or `for x in`, is `nu::parser::keyword_missing_arg`. `for` without `in` is `nu::parser::expected_keyword`. A loop variable that isn't a valid name, as in `for = [1] {}`, is `nu::parser::invalid_variable_name`. `[parsing.errors.keywords]`
+
+*Changed in 0.118.0 by [#19916](https://github.com/nushell/nushell/pull/19916) and [#19934](https://github.com/nushell/nushell/pull/19934).*
 
 **Defined.** In a `match` arm, a missing pattern, a missing `=>` or a missing result is a parse error, `nu::parser::type_mismatch`. `[parsing.errors.match]`
 
-**Defined.** A default value of the wrong type for a typed parameter is a parse error, `nu::parser::parse_mismatch`, in custom commands and in closures. So is a default that is an expression rather than a constant. In a closure, an `int` default for a `string` parameter is accepted. `[parsing.errors.defaults]`
+**Defined.** A default value of the wrong type for a typed parameter is a parse error, `nu::parser::parse_mismatch`, in custom commands and in closures. In a closure, an `int` default for a `string` parameter is accepted. A default must be a single value: in `[x = 1 + 1]` the words after `1` are read as parameter names, which is a parse error, `nu::parser::invalid_variable_name`. An expression in parentheses, as in `[x = (1 + 1)]`, is accepted. `[parsing.errors.defaults]`
+
+*Changed in 0.118.0 by [#19916](https://github.com/nushell/nushell/pull/19916).*
 
 **Defined.** A raw string that isn't finished inside a list or record item, as in `[r#a]` or `{a: r#a}`, is a parse error, `nu::parser::parse_mismatch`. `[parsing.errors.items]`
 
@@ -71,5 +75,11 @@ These forms are accepted even though some look like mistakes. The tests make sur
 **Defined.** A word at the start of a command that looks like a range, but whose bounds don't parse, as in `..{a: }` or `HUGE..a`, is a command name, so running it fails with `nu::shell::external_command`. `[parsing.lenient.range-head]`
 
 **Defined.** A `|` at the end of a line continues the pipeline on the next line. If no command follows, the `|` is ignored. A `|` as the very last character of the file, with no line break after it, is a parse error, `nu::parser::unexpected_eof`. `[parsing.lenient.trailing-pipe]`
+
+**Changes in 0.119.0** ([#20156](https://github.com/nushell/nushell/pull/20156)): a `|` with no command after it is a parse error, `nu::parser::unexpected_eof`, also when a line break or a comment follows it at the end of the file.
+
+**Defined.** A pipeline element with no command is skipped. At the start of a pipeline, as in `| describe`, it gives `null`, and in the middle, as in `[1 2 3] | | length`, it passes its input on. `[parsing.lenient.empty-element]`
+
+**Changes in 0.119.0** ([#20156](https://github.com/nushell/nushell/pull/20156)): an empty pipeline element is a parse error, `nu::parser::parse_mismatch` ("expected command").
 
 **Defined.** Two subexpressions written together, as in `(1)(2)`, form a string from their values. `[parsing.lenient.adjacent]`

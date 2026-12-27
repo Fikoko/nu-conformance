@@ -4,5 +4,4 @@
 # ---
 # -4wk -6day -15hr -36min
 # ---
-# status: pending
 -34.65day | into string

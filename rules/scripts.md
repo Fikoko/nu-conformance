@@ -2,7 +2,7 @@
 
 Draft rules for running one script from another with `source` and `run`. The lang guide has no chapter on these yet, so they follow the Book's [Scripts](https://www.nushell.sh/book/scripts.html) page.
 
-**Checked against:** Nushell 0.117.0.
+**Checked against:** Nushell 0.118.0.
 
 Every test is itself a script run with `nu`, which matters for `main`: when a script defines a command named `main`, `nu` calls it after running the script. The files the tests source or run are kept in a folder next to each test (see [CONTRIBUTING.md](../CONTRIBUTING.md)). Paragraphs marked **Open question** describe current behavior that may not be intended, and the questions are listed in [`open-questions.md`](../open-questions.md).
 
@@ -24,9 +24,9 @@ Every test is itself a script run with `nu`, which matters for `main`: when a sc
 
 ## Script arguments
 
-**Defined.** `nu script.nu args...` and `nu -c commands args...` pass the arguments to the script's `main`. Ordinary words reach `main` as strings, and quoted arguments keep their spaces. Some arguments are read as code instead: an argument starting with `--` that contains `;` runs what follows it, a redirection such as `o>` redirects `main`'s output, a spread or range of a variable such as `...$env.PATH` is evaluated, and `=`, `&&` or an unbalanced `)` is a parse error. `[scripts.arguments]`
+**Defined.** `nu script.nu args...` and `nu -c commands args...` pass the arguments to the script's `main`. Every argument reaches `main` as a string, and quoted arguments keep their spaces. No argument is read as code, including one that contains `;`, a redirection such as `o>`, a spread such as `...$env.PATH`, `=`, `&&` or an unbalanced `)`. `[scripts.arguments]`
 
-**Changes in 0.118.0** ([#19486](https://github.com/nushell/nushell/pull/19486)): every argument reaches `main` as a string, and none is read as code.
+*Changed in 0.118.0 by [#19486](https://github.com/nushell/nushell/pull/19486).*
 
 ## `run`
 

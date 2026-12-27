@@ -21,24 +21,24 @@ Nushell follows the same idea, with the [Language Reference Guide](https://www.n
 
 ## Status
 
-The core language chapters are drafted ([Phase 2](ROADMAP.md#phase-2-core-language) is complete), and chapters on aliases, parse errors, modules and scripts were added for comparing parsers ([Phase 3](ROADMAP.md#phase-3-connecting-with-nushell)): 398 rules and 1,482 tests, all passing on Linux, macOS and Windows. 41 of them are pending for 0.118.0.
+The core language chapters are drafted ([Phase 2](ROADMAP.md#phase-2-core-language) is complete), and chapters on aliases, parse errors, modules and scripts were added for comparing parsers ([Phase 3](ROADMAP.md#phase-3-connecting-with-nushell)): 399 rules and 1,494 tests, all passing on Linux, macOS and Windows. 6 of them are pending for 0.119.0.
 
 | Chapter | Rules | Tests |
 |---|---:|---:|
-| [Strings](rules/strings.md) | 44 | 127 |
+| [Strings](rules/strings.md) | 44 | 129 |
 | [Types](rules/types.md) | 90 | 324 |
-| [Operators](rules/operators.md) | 45 | 163 |
-| [Declarations](rules/declarations.md) | 18 | 64 |
+| [Operators](rules/operators.md) | 45 | 164 |
+| [Declarations](rules/declarations.md) | 18 | 68 |
 | [Variable Scope](rules/scope.md) | 13 | 49 |
-| [Flow Control](rules/flow.md) | 42 | 163 |
+| [Flow Control](rules/flow.md) | 42 | 164 |
 | [Custom Commands](rules/commands.md) | 44 | 146 |
 | [Pipelines](rules/pipelines.md) | 28 | 85 |
 | [Aliases](rules/aliases.md) | 14 | 69 |
-| [Source Text and Parse Errors](rules/parsing.md) | 28 | 164 |
+| [Source Text and Parse Errors](rules/parsing.md) | 29 | 168 |
 | [Modules and Overlays](rules/modules.md) | 21 | 80 |
 | [Scripts](rules/scripts.md) | 11 | 48 |
 
-Behavior that may not be intended is listed in [open-questions.md](open-questions.md). All of the first 39 questions have been answered. 23 were fixed in [nushell/nushell#19271](https://github.com/nushell/nushell/pull/19271) and 4 more (A1, P1, H1, R1) in [nushell/nushell#19415](https://github.com/nushell/nushell/pull/19415), both for 0.117.0. The rest were confirmed as intended in [#1](https://github.com/Fikoko/nu-conformance/issues/1), some with documentation fixes still to make. The suite targets 0.117.0, which includes all of these changes, and each changed rule says which pull request changed it. See [ROADMAP.md](ROADMAP.md) for what's next.
+Behavior that may not be intended is listed in [open-questions.md](open-questions.md). All of the first 39 questions have been answered. 23 were fixed in [nushell/nushell#19271](https://github.com/nushell/nushell/pull/19271) and 4 more (A1, P1, H1, R1) in [nushell/nushell#19415](https://github.com/nushell/nushell/pull/19415), both for 0.117.0, and U1 and F6 in [nushell/nushell#19598](https://github.com/nushell/nushell/pull/19598) and [nushell/nushell#19734](https://github.com/nushell/nushell/pull/19734), for 0.118.0. The rest were confirmed as intended in [#1](https://github.com/Fikoko/nu-conformance/issues/1), some with documentation fixes still to make. The suite targets 0.118.0, which includes all of these changes, and each changed rule says which pull request changed it. See [ROADMAP.md](ROADMAP.md) for what's next.
 
 Tests target the **current Nushell release**, recorded in [`NU_VERSION`](NU_VERSION).
 

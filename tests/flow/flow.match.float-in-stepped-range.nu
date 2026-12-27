@@ -4,5 +4,4 @@
 # ---
 # in
 # ---
-# status: pending
 match 1.5 { 1..2..3 => 'in', _ => 'out' }

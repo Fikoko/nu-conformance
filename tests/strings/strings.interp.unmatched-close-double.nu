@@ -1,7 +1,6 @@
 # id: strings.interp.unmatched-close-double
 # rule: strings.interp.unmatched-close
-# expect: output
-# ---
-# "a)"
-# ---
+# expect: parse-error
+# error: nu::parser::error
+# status: pending
 $"a)" | to nuon

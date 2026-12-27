@@ -4,5 +4,4 @@
 # ---
 # ["--help;print INJECTED"]
 # ---
-# status: pending
 ^$nu.current-exe --no-config-file s.nu '--help;print INJECTED'

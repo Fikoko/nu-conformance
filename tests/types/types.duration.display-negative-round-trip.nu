@@ -4,5 +4,4 @@
 # ---
 # true
 # ---
-# status: pending
 (-119sec | into string | into duration) == -119sec

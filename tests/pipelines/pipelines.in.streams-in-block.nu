@@ -4,5 +4,4 @@
 # ---
 # list<int> (stream)
 # ---
-# status: pending
 1..3 | each {||} | do { $in | describe }
